@@ -1,4 +1,3 @@
-/* Detalhes do problema (RF20): causas, soluções, anexos, comentários e histórico */
 (function () {
     'use strict';
 
@@ -10,7 +9,6 @@
         VALIDACAO: 'bi-patch-check', DESATIVACAO: 'bi-person-x', REATIVACAO: 'bi-person-check', ANONIMIZACAO: 'bi-incognito'
     };
 
-    /* Tipos aceitos no envio (a lista que vale e a do servidor - AnexoService) */
     var TIPOS_ACEITOS = '.png,.jpg,.jpeg,.gif,.webp,.pdf,.txt,.log,.csv,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.odt,.ods,.zip';
     var TAMANHO_MAXIMO = 5 * 1024 * 1024;
 
@@ -65,12 +63,9 @@
             p.titulo + ' ' + p.descricao, p.id);
     }
 
-    // ------------------------------------------------------------------ Ações do problema
-
     function desenharAcoes() {
         var acoes = document.getElementById('acoes');
         var favorito = problema.favorito;
-        // RF24 - qualquer perfil marca o problema como favorito
         var html = '<button type="button" class="botao botao-contorno' + (favorito ? ' favorito-ativo' : '') + '" data-favorito ' +
             'aria-pressed="' + favorito + '" title="' + (favorito ? 'Remover dos favoritos' : 'Guardar nos favoritos para consulta rápida') + '">' +
             '<i class="bi ' + (favorito ? 'bi-star-fill' : 'bi-star') + '"></i> ' + (favorito ? 'Favorito' : 'Favoritar') + '</button>';
@@ -116,8 +111,6 @@
         });
     }
 
-    // ------------------------------------------------------------------ Anexos (RF16)
-
     function desenharAnexosDoProblema() {
         var div = document.getElementById('anexos');
         document.getElementById('total-anexos').textContent = problema.anexos.length;
@@ -161,7 +154,6 @@
         return 'bi-file-earmark';
     }
 
-    // Liga o envio e o arquivamento dos anexos
     function ligarAnexos(raiz) {
         raiz.querySelectorAll('.form-anexo').forEach(function (form) {
             var campo = form.querySelector('input[type=file]');
@@ -199,8 +191,6 @@
         });
     }
 
-    // ------------------------------------------------------------------ Causas
-
     function desenharCausas() {
         var lista = document.getElementById('causas');
         document.getElementById('total-causas').textContent = problema.causas.length;
@@ -216,8 +206,6 @@
         }).join('');
         ligarBotoesItens(lista, '/api/causas/', 'causa');
     }
-
-    // ------------------------------------------------------------------ Soluções
 
     function desenharSolucoes() {
         var lista = document.getElementById('solucoes');
@@ -263,7 +251,6 @@
         });
     }
 
-    // RF18 - "Esta solução te ajudou?" (ou só a contagem, para quem não pode votar)
     function avaliacao(s) {
         var contagem = '<span class="contagem-votos"><i class="bi bi-hand-thumbs-up"></i> ' + s.totalAjudou +
             (s.totalAjudou === 1 ? ' pessoa disse' : ' pessoas disseram') + ' que ajudou</span>';
@@ -290,7 +277,6 @@
         });
     }
 
-    // RF17 - comentários da solução e o formulário para comentar
     function comentarios(s) {
         if (s.comentarios.length === 0 && !s.podeComentar) return '';
         var itens = s.comentarios.map(function (c) {
@@ -345,7 +331,6 @@
         return semDiv ? botoes : '<div class="acoes-item">' + botoes + '</div>';
     }
 
-    // Editar (no próprio lugar) e arquivar causas/soluções
     function ligarBotoesItens(lista, urlBase, nome) {
         lista.querySelectorAll('[data-editar]').forEach(function (botao) {
             botao.addEventListener('click', function () {
@@ -382,8 +367,6 @@
             });
         });
     }
-
-    // ------------------------------------------------------------------ Historico
 
     function desenharHistorico() {
         var lista = document.getElementById('historico');

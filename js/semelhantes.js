@@ -1,8 +1,6 @@
-/* RF09 - lista de problemas semelhantes (usada no cadastro e na tela de detalhes). */
 (function () {
     'use strict';
 
-    // Busca e desenha os semelhantes de um texto
     async function carregar(container, contador, texto, ignorarId) {
         if (!texto || texto.trim().length < 3) {
             container.innerHTML = '<div class="painel-vazio"><i class="bi bi-keyboard"></i>Comece a digitar o título para ver se o problema já existe.</div>';

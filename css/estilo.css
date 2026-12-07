@@ -1,5 +1,3 @@
-/* Tema do KnowFlow: cores em variáveis, tema escuro/claro pelo data-bs-theme */
-
 :root,
 [data-bs-theme="dark"] {
     --fundo: #0a1628;
@@ -39,7 +37,6 @@
     --info: #0a7fb8;
 }
 
-/* Liga as variáveis acima ao Bootstrap */
 [data-bs-theme] {
     --bs-body-bg: var(--fundo);
     --bs-body-color: var(--texto);
@@ -61,8 +58,6 @@ body {
 a {
     color: var(--destaque-texto);
 }
-
-/* ---------- Estrutura: menu lateral + área principal ---------- */
 
 .app {
     display: flex;
@@ -243,7 +238,6 @@ a {
     padding: 2rem 1.75rem 3rem;
 }
 
-/* Menu recolhido (botão "Recolher menu") */
 .menu-recolhido .sidebar {
     width: 68px;
 }
@@ -265,8 +259,6 @@ a {
 .menu-recolhido .sidebar .menu {
     padding-top: 0.75rem;
 }
-
-/* ---------- Cabeçalho das páginas ---------- */
 
 .cabecalho-pagina {
     display: flex;
@@ -317,8 +309,6 @@ a {
 .voltar:hover {
     color: var(--texto);
 }
-
-/* ---------- Indicadores (cartões com número) ---------- */
 
 .indicadores {
     display: grid;
@@ -371,8 +361,6 @@ a.indicador:hover {
 .tom-sucesso { color: var(--sucesso) !important; }
 .tom-info { color: var(--info) !important; }
 .tom-neutro { color: var(--texto-suave) !important; }
-
-/* ---------- Paineis ---------- */
 
 .painel {
     margin-bottom: 1.5rem;
@@ -459,8 +447,6 @@ a.indicador:hover {
     color: #fff;
 }
 
-/* ---------- Tabelas em linhas ---------- */
-
 .tabela-rolavel {
     overflow-x: auto;
 }
@@ -529,8 +515,6 @@ a.indicador:hover {
     color: var(--texto-suave);
 }
 
-/* ---------- Etiquetas de situação ---------- */
-
 .etiqueta {
     display: inline-flex;
     align-items: center;
@@ -555,8 +539,6 @@ a.indicador:hover {
 .etiqueta-sucesso { color: var(--sucesso); }
 .etiqueta-info { color: var(--info); }
 .etiqueta-neutro { color: var(--texto-suave); }
-
-/* ---------- Botões ---------- */
 
 .botao {
     display: inline-flex;
@@ -626,8 +608,6 @@ a.indicador:hover {
     width: 100%;
 }
 
-/* ---------- Formulários ---------- */
-
 .form-label {
     margin-bottom: 0.35rem;
     font-size: 0.8rem;
@@ -684,8 +664,6 @@ a.indicador:hover {
     margin-top: 1.5rem;
 }
 
-/* ---------- Mensagens ---------- */
-
 .alerta {
     display: flex;
     align-items: flex-start;
@@ -705,8 +683,6 @@ a.indicador:hover {
 .alerta-erro i { color: var(--perigo); }
 .alerta-info { border-left-color: var(--info); }
 .alerta-info i { color: var(--info); }
-
-/* ---------- Detalhe do problema ---------- */
 
 .lista-itens {
     margin: 0;
@@ -749,13 +725,10 @@ a.indicador:hover {
     font-weight: 600;
 }
 
-/* Preserva quebras de linha digitadas em descrições */
 .texto-livre {
     white-space: pre-line;
     word-break: break-word;
 }
-
-/* ---------- Busca (RNF02) ---------- */
 
 .topbar-acoes {
     flex: 1;
@@ -871,15 +844,12 @@ a.indicador:hover {
     min-width: 0;
 }
 
-/* Painel de semelhantes acompanha a rolagem do formulário em telas grandes */
 @media (min-width: 992px) {
     .painel-fixo {
         position: sticky;
         top: calc(56px + 1.5rem);
     }
 }
-
-/* ---------- Base de conhecimento ---------- */
 
 .filtro-base {
     display: flex;
@@ -1018,7 +988,6 @@ a.indicador:hover {
     margin-top: 0.6rem;
 }
 
-/* Impressão do artigo: só o conteúdo, em fundo branco */
 @media print {
     .sidebar,
     .topbar,
@@ -1041,8 +1010,6 @@ a.indicador:hover {
         background: #fff !important;
     }
 }
-
-/* ---------- Telas publicas (login e cadastro) ---------- */
 
 .auth {
     min-height: 100vh;
@@ -1089,13 +1056,9 @@ a.indicador:hover {
     right: 1rem;
 }
 
-/* ---------- Carregamento: esconde o conteúdo até o menu do perfil ficar pronto ---------- */
-
 body.carregando .conteudo {
     visibility: hidden;
 }
-
-/* ---------- Resultados da busca ---------- */
 
 .resultados {
     display: grid;
@@ -1155,8 +1118,6 @@ a.termo:hover {
     background: var(--destaque);
     color: #fff;
 }
-
-/* ---------- Detalhe do problema ---------- */
 
 .caminho-categoria {
     display: flex;
@@ -1218,8 +1179,6 @@ a.termo:hover {
     cursor: wait;
 }
 
-/* ---------- Árvore de categorias ---------- */
-
 .arvore,
 .arvore ul {
     margin: 0;
@@ -1255,8 +1214,6 @@ a.termo:hover {
     display: flex;
     gap: 0.3rem;
 }
-
-/* ---------- Painel de indicadores (gráficos só com CSS) ---------- */
 
 .barra-linha {
     display: grid;
@@ -1329,13 +1286,9 @@ a.termo:hover {
     white-space: nowrap;
 }
 
-/* ---------- Tabelas de administração ---------- */
-
 .filtro-tabela {
     max-width: 360px;
 }
-
-/* ---------- Avisos flutuantes (feedback ao usuário) ---------- */
 
 .area-avisos {
     position: fixed;
@@ -1362,8 +1315,6 @@ a.termo:hover {
 .modal-content.painel {
     overflow: visible;
 }
-
-/* ---------- Telas pequenas ---------- */
 
 @media (max-width: 768px) {
     .sidebar {
@@ -1413,10 +1364,6 @@ a.termo:hover {
         padding-right: 0.85rem;
     }
 }
-
-/* Requisitos desejáveis */
-
-/* ---------- Sino de notificações (RF21) ---------- */
 
 .btn-notificacoes {
     position: relative;
@@ -1518,8 +1465,6 @@ a.termo:hover {
     font-size: 0.72rem;
 }
 
-/* ---------- Favoritos (RF24) ---------- */
-
 .estrela-favorito {
     color: var(--aviso);
 }
@@ -1529,8 +1474,6 @@ a.termo:hover {
     border-color: var(--aviso);
     color: var(--aviso);
 }
-
-/* ---------- Anexos (RF16) ---------- */
 
 .lista-anexos {
     display: grid;
@@ -1638,8 +1581,6 @@ a.termo:hover {
     margin-top: 0.75rem;
 }
 
-/* ---------- "Esta solução me ajudou" (RF18) ---------- */
-
 .avaliacao {
     display: flex;
     flex-wrap: wrap;
@@ -1682,8 +1623,6 @@ a.termo:hover {
     color: var(--texto-suave);
 }
 
-/* ---------- Comentários (RF17) ---------- */
-
 .comentarios {
     margin-top: 0.9rem;
     padding: 0.75rem 0.9rem;
@@ -1723,8 +1662,6 @@ a.termo:hover {
     min-height: 2.3rem;
     resize: vertical;
 }
-
-/* ---------- Login / recuperar senha (RF14) ---------- */
 
 .link-pequeno {
     font-size: 0.78rem;

@@ -1,4 +1,3 @@
-/* Painel de indicadores (RF13) e relatório em PDF (RF22). Gráficos feitos só com HTML/CSS (sem bibliotecas externas). */
 (function () {
     'use strict';
 
@@ -62,7 +61,6 @@
         desenharBarras(document.getElementById('departamentos'), p.abertosPorDepartamento, 'Nenhum problema aberto.');
     }
 
-    // RF22 - período padrão: do início do mês até hoje
     function prepararRelatorio() {
         var form = document.getElementById('form-relatorio');
         var hoje = new Date();

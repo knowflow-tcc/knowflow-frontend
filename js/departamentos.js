@@ -1,4 +1,3 @@
-/* Cadastro de departamentos (RF03) - perfil Administrador. */
 (function () {
     'use strict';
 

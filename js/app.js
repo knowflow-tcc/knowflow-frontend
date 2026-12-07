@@ -1,10 +1,7 @@
-/* Funções comuns a todas as telas (objeto KF): chamadas à API, menu, avisos e notificações */
 (function () {
     'use strict';
 
     var csrfToken = null;
-
-    // ------------------------------------------------------------------ API
 
     function obterCsrf() {
         if (csrfToken) return Promise.resolve(csrfToken);
@@ -13,7 +10,6 @@
             .then(function (d) { csrfToken = d.token; return csrfToken; });
     }
 
-    // Chama a API; se der erro, rejeita com {status, mensagem, campos}
     async function api(metodo, url, corpo) {
         var opcoes = { method: metodo, credentials: 'same-origin', headers: { 'Accept': 'application/json' } };
         if (metodo !== 'GET') {
@@ -52,8 +48,6 @@
             campos: (dados && dados.campos) || {}
         };
     }
-
-    // ------------------------------------------------------------------ Menu e layout
 
     var PERFIS_REGISTRO = ['COLABORADOR', 'GESTOR'];
     var PERFIS_GESTAO = ['GESTOR', 'ADMINISTRADOR'];
@@ -118,8 +112,6 @@
             '</div>';
     }
 
-    // ------------------------------------------------------------------ Notificações (RF21)
-
     var INTERVALO_NOTIFICACOES = 60000;
 
     async function carregarNotificacoes() {
@@ -161,9 +153,6 @@
         });
     }
 
-    // ------------------------------------------------------------------ Download (RF22)
-
-    // Baixa um arquivo gerado pela API
     async function baixar(url, nomePadrao) {
         var resposta = await fetch(url, { credentials: 'same-origin' });
         if (resposta.status === 401) {
@@ -191,13 +180,11 @@
         setTimeout(function () { URL.revokeObjectURL(endereco); }, 1000);
     }
 
-    // "1,2 MB", "350 KB"
     function tamanhoArquivo(bytes) {
         if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(1).replace('.', ',') + ' MB';
         return Math.max(1, Math.round(bytes / 1024)) + ' KB';
     }
 
-    // Confere quem está logado, monta o menu do perfil e devolve o usuário
     async function iniciarPagina(opcoes) {
         var usuario = await api('GET', '/api/auth/eu');
         document.title = opcoes.titulo + ' | KnowFlow';
@@ -240,12 +227,11 @@
 
         document.querySelectorAll('[data-sair]').forEach(function (botao) {
             botao.addEventListener('click', async function () {
-                try { await api('POST', '/api/auth/logout'); } catch (e) { /* sai mesmo assim */ }
+                try { await api('POST', '/api/auth/logout'); } catch (e) { }
                 location.href = '/login.html?saiu=1';
             });
         });
 
-        // Ctrl+K (ou Cmd+K) leva para o campo de busca
         document.addEventListener('keydown', function (e) {
             if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
                 var campo = document.querySelector('[data-busca-principal]') || document.querySelector('[data-busca-topo]');
@@ -266,8 +252,6 @@
         });
     }
 
-    // ------------------------------------------------------------------ Feedback ao usuário
-
     function areaDeAvisos() {
         var area = document.getElementById('kf-avisos');
         if (!area) {
@@ -280,7 +264,6 @@
         return area;
     }
 
-    // Aviso temporário no canto da tela
     function alerta(mensagem, tipo) {
         tipo = tipo || 'sucesso';
         var icone = { sucesso: 'bi-check-circle-fill', erro: 'bi-exclamation-octagon-fill', info: 'bi-info-circle-fill' }[tipo];
@@ -294,7 +277,6 @@
         setTimeout(function () { aviso.remove(); }, tipo === 'erro' ? 8000 : 4500);
     }
 
-    // Guarda uma mensagem para ser mostrada na próxima tela (após um redirecionamento)
     function alertaNaProximaTela(mensagem) {
         try { sessionStorage.setItem('kf-mensagem', mensagem); } catch (e) { }
     }
@@ -309,7 +291,6 @@
         } catch (e) { }
     }
 
-    // Confirmação antes de ações importantes (arquivar, desativar...)
     function confirmar(titulo, mensagem, textoBotao, perigo) {
         return new Promise(function (resolver) {
             var div = document.createElement('div');
@@ -333,7 +314,6 @@
         });
     }
 
-    // Destaca os campos com erro vindos da API e mostra a mensagem geral no formulário
     function mostrarErros(form, erro) {
         limparErros(form);
         var campos = erro.campos || {};
@@ -368,7 +348,6 @@
         if (geral) geral.innerHTML = '';
     }
 
-    // Desativa o botão enquanto salva (evita clique duplo)
     async function comBotaoOcupado(botao, acao) {
         var original = botao.innerHTML;
         botao.disabled = true;
@@ -380,8 +359,6 @@
             botao.innerHTML = original;
         }
     }
-
-    // ------------------------------------------------------------------ Utilitarios
 
     function esc(texto) {
         if (texto === null || texto === undefined) return '';
@@ -409,7 +386,6 @@
         return '<span class="etiqueta etiqueta-' + tom + '">' + esc(rotulo) + '</span>';
     }
 
-    // Preenche o select de categorias na ordem da árvore
     function opcoesCategorias(select, categorias, textoVazio, ignorarIds) {
         var html = textoVazio !== null ? '<option value="">' + esc(textoVazio) + '</option>' : '';
         categorias.forEach(function (c) {

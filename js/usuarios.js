@@ -1,4 +1,3 @@
-/* Gestão de usuários (RF02, RF12) e anonimização (RNF02 - LGPD) - perfil Administrador. */
 (function () {
     'use strict';
 

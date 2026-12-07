@@ -1,4 +1,3 @@
-/* Histórico geral de ações (RF11, RN10) - perfil Administrador. */
 (function () {
     'use strict';
 

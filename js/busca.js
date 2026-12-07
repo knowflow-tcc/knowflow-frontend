@@ -1,4 +1,3 @@
-/* Tela de busca (RF08, RF19) - tela inicial. Filtro "somente meus favoritos" (RF24). */
 (function () {
     'use strict';
 
@@ -15,7 +14,6 @@
         KF.opcoesCategorias(form.categoriaId, dados[0], 'Todas');
         KF.opcoesDepartamentos(form.departamentoId, dados[1], 'Todos');
 
-        // Os filtros ficam na URL: da para voltar, atualizar ou compartilhar a busca
         var parametros = new URLSearchParams(location.search);
         CAMPOS.forEach(function (nome) {
             if (parametros.get(nome)) form[nome].value = parametros.get(nome);

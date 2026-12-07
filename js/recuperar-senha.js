@@ -1,4 +1,3 @@
-/* Recuperação de senha (RF14): pedido do link e definição da nova senha. */
 (function () {
     'use strict';
 
@@ -27,7 +26,6 @@
                 return KF.api('POST', '/api/auth/recuperar-senha', { email: pedido.email.value.trim() });
             });
             pedido.hidden = true;
-            // Mesma mensagem exista o e-mail ou não (não revela quem tem cadastro)
             mostrarAviso('Se o e-mail <strong>' + KF.esc(pedido.email.value.trim()) + '</strong> estiver cadastrado, ' +
                 'você receberá em instantes um link para criar uma nova senha. O link vale por 30 minutos.', 'sucesso');
         } catch (erro) { KF.mostrarErros(pedido, erro); }

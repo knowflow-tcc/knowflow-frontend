@@ -1,4 +1,3 @@
-/* Registro (RF04) e edição (RF15) de problema, com sugestão de semelhantes (RF09). */
 (function () {
     'use strict';
 

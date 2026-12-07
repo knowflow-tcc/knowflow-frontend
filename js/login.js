@@ -1,4 +1,3 @@
-/* Tela de login (RF01). */
 (function () {
     'use strict';
 
@@ -14,7 +13,6 @@
     if (KF.param('saiu')) mostrarAviso('Você saiu do sistema com segurança.', 'sucesso');
     if (KF.param('senhaRedefinida')) mostrarAviso('Senha alterada. Entre com a sua nova senha.', 'sucesso');
 
-    // Tema claro/escuro também na tela de login
     var raiz = document.documentElement;
     function atualizarTema() {
         var escuro = raiz.getAttribute('data-bs-theme') === 'dark';

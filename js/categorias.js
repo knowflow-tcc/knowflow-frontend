@@ -1,10 +1,9 @@
-/* Gestão de categorias em árvore (RF07) - perfil Gestor. */
 (function () {
     'use strict';
 
     var form = document.getElementById('form-categoria');
-    var categorias = [];   // lista na ordem da árvore (pré-ordem), vinda da API
-    var arvore = [];       // raízes com filhos
+    var categorias = [];
+    var arvore = [];
     var editando = null;
 
     async function iniciar() {
@@ -51,7 +50,6 @@
             (n.filhos.length ? '<ul>' + n.filhos.map(no).join('') + '</ul>' : '') + '</li>';
     }
 
-    // Ids que não podem ser escolhidos como categoria superior
     function subarvore(id) {
         var ids = [id];
         for (var i = 0; i < ids.length; i++) {
